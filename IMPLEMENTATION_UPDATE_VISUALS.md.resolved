@@ -1,0 +1,111 @@
+# Implementation Plan - Visual and Interactive Updates
+
+We are making visual polish and interactive updates to the **Zenica Klima Montaža** website to make it feel premium, smooth, and highly responsive across all screen sizes.
+
+---
+
+## Progress Checklist
+
+- [ ] **1. Reusable Scroll Reveal Animation**
+  - [ ] Create the high-performance [ScrollReveal.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ScrollReveal.tsx) component using `IntersectionObserver`.
+  - [ ] Add transition presets for `fade-in`, `fade-up`, `fade-down`, `fade-left`, `fade-right`, and `zoom-in`.
+  - [ ] Wrap key components inside `App.tsx` with `<ScrollReveal>` for a cohesive entrance.
+  - [ ] Stagger entrance animations for product grids in `ProductCatalog.tsx`.
+  - [ ] Add reveal animations to locations in `ServiceLocations.tsx`.
+  - [ ] Add reveal animations to reviews cards in `Reviews.tsx`.
+  - [ ] Wrap grid and showcases in `Gallery.tsx` with scroll reveals.
+
+- [ ] **2. Stabilize and Center Hero Chevron**
+  - [ ] Locate the `#ponuda` anchor at the bottom of [Hero.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/Hero.tsx).
+  - [ ] Remove the `animate-bounce` class to keep the element still.
+  - [ ] Apply centering layout using `left-1/2 -translate-x-1/2` along with `flex items-center justify-center w-10 h-10` to guarantee absolute horizontal alignment.
+
+- [ ] **3. Center Brand Filters & Enable Mobile Wrapping**
+  - [ ] Locate the brand buttons container in [ProductCatalog.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ProductCatalog.tsx).
+  - [ ] Replace horizontal scroll classes (`overflow-x-auto`, `scrollbar-hide`) with wrap classes (`flex-wrap`).
+  - [ ] Center the elements horizontally on all screens using `justify-center`.
+  - [ ] Verify that brand buttons wrap cleanly onto multiple rows on mobile devices.
+
+- [ ] **4. Verification & Testing**
+  - [ ] Start and test locally to ensure clean build and no TypeScript issues.
+  - [ ] Use browser automation to verify responsiveness and smooth animation transitions.
+
+---
+
+## Proposed Changes
+
+### 1. Reusable Scroll Reveal Animation
+
+We will implement a lightweight, high-performance scroll reveal component using React and the native `IntersectionObserver` API. This avoids bloated external libraries, supports accessibility (respects `prefers-reduced-motion` settings), and allows smooth, staggered entries.
+
+#### [NEW] [ScrollReveal.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ScrollReveal.tsx)
+- Create a new component that wraps sections or individual child elements.
+- Uses `IntersectionObserver` to trigger fade/slide transitions when entering the viewport.
+- Standard presets include: `fade-in`, `fade-up`, `fade-down`, `fade-left`, `fade-right`, and `zoom-in`.
+- Configurable `delay` and `duration` for staggered card animations.
+
+#### [MODIFY] [App.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/App.tsx)
+- Wrap components inside `<ScrollReveal>` blocks to animate the whole catalog, service locations, reviews, CTA, and gallery sections smoothly.
+
+#### [MODIFY] [ProductCatalog.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ProductCatalog.tsx)
+- Wrap the catalog header and the product cards grid in `<ScrollReveal>` blocks.
+
+#### [MODIFY] [ServiceLocations.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ServiceLocations.tsx)
+- Wrap elements to animate locations list and statistics.
+
+#### [MODIFY] [Reviews.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/Reviews.tsx)
+- Add scroll entrance to reviews cards.
+
+#### [MODIFY] [Gallery.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/Gallery.tsx)
+- Wrap the 3x3 photo grid and video showcase for dynamic entrance.
+
+---
+
+### 2. Stabilize and Center the Hero Chevron Icon
+
+The chevron button at the bottom of the Hero section currently bounces and needs to be kept still and perfectly centered.
+
+#### [MODIFY] [Hero.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/Hero.tsx)
+- Locate the anchor tag at the bottom (`href="#ponuda"`).
+- Remove the `animate-bounce` class to keep it still.
+- Ensure the anchor is a flex container with explicit width/height to center the Chevron SVG perfectly and prevent standard inline-anchor layout offsets:
+  ```html
+  <a
+    href="#ponuda"
+    className="absolute bottom-8 left-1/2 -translate-x-1/2 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white/80 transition-colors"
+  >
+    <ChevronDown size={32} />
+  </a>
+  ```
+
+---
+
+### 3. Center Brand Filters & Mobile Responsiveness
+
+The brand buttons ("GREE", "AZURI", "VIVAX" etc.) need to be centered on large screens and should wrap onto multiple lines (no scrollbar) on mobile.
+
+#### [MODIFY] [ProductCatalog.tsx](file:///c:/Users/Korisnik/OneDrive/Radna%20povr%C5%A1ina/coding%20AG/montaza-klima-zenica-repo-main/src/components/ProductCatalog.tsx)
+- Find the filter wrapper div:
+  ```html
+  <div className="flex gap-2 overflow-x-auto pb-2 mb-8 scrollbar-hide">
+  ```
+- Change it to wrap flex elements and center them, removing horizontal scrolling:
+  ```html
+  <div className="flex flex-wrap justify-center gap-2 mb-8">
+  ```
+- This ensures:
+  1. Buttons are perfectly centered on all viewports.
+  2. Buttons wrap cleanly on mobile screens so they are all visible at once without a horizontal scrollbar.
+
+---
+
+## Verification Plan
+
+### Automated / Browser Testing
+- We will spin up the browser subagent to visual-test the site across different resolutions (mobile view vs desktop view).
+- Check console for errors.
+- Confirm animations trigger smoothly as the user scrolls.
+
+### Manual Verification
+- Verify the chevron icon is centered and still.
+- Verify the filter buttons are centered and wrap on mobile.
