@@ -40,11 +40,10 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
               <button
                 key={brand}
                 onClick={() => setActiveBrand(brand)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 border ${
-                  activeBrand === brand
+                className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 border ${activeBrand === brand
                     ? 'bg-[#10375c] text-white border-[#10375c] shadow-md'
                     : 'bg-white text-[#10375c] border-[#10375c]/20 hover:border-[#00a896] hover:text-[#00a896]'
-                }`}
+                  }`}
               >
                 {brand}
               </button>

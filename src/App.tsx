@@ -40,27 +40,27 @@ export default function App() {
     <div className="bg-white overflow-x-hidden">
       <Navbar onNavigateContact={handleNavigateContact} />
       <Hero onNavigateContact={handleNavigateContact} />
-      
+
       <ScrollReveal variant="fade-up" duration={800}>
         <ProductCatalog onReserve={handleReserve} />
       </ScrollReveal>
-      
+
       <ScrollReveal variant="fade-up" duration={800}>
         <ServiceLocations />
       </ScrollReveal>
-      
+
       <ScrollReveal variant="fade-up" duration={800}>
         <CTASection onNavigateContact={handleNavigateContact} />
       </ScrollReveal>
-      
+
       <ScrollReveal variant="fade-up" duration={800}>
         <Reviews />
       </ScrollReveal>
-      
+
       <ScrollReveal variant="fade-up" duration={800}>
         <Gallery />
       </ScrollReveal>
-      
+
       <Footer />
     </div>
   );

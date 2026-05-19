@@ -172,11 +172,10 @@ function ReviewCard({ review, featured }: { review: Review; featured?: boolean }
   const date = new Date(review.created_at).toLocaleDateString('bs-BA', { year: 'numeric', month: 'short', day: 'numeric' });
   return (
     <div
-      className={`rounded-2xl p-5 ${
-        featured
+      className={`rounded-2xl p-5 ${featured
           ? 'bg-gradient-to-br from-[#10375c] to-[#028090] text-white shadow-xl border border-white/10'
           : 'bg-white text-gray-800 shadow border border-gray-100'
-      }`}
+        }`}
     >
       <div className="flex items-center gap-0.5 mb-3">
         {[...Array(5)].map((_, i) => (
