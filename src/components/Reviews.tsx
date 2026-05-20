@@ -61,12 +61,12 @@ export default function Reviews() {
   }
 
   return (
-    <section id="recenzije" className="bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
+    <section id="recenzije" className="section-anchor bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal variant="fade-up" duration={700}>
           <div className="text-center mb-12">
-            <span className="inline-block text-[#00a896] text-xs font-bold tracking-widest uppercase mb-3">Recenzije</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#10375c] mb-3">
+            <span className="inline-block text-brand-teal-light text-xs font-bold tracking-widest uppercase mb-3">Recenzije</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
               Šta kažu naši klijenti?
             </h2>
           </div>
@@ -77,8 +77,8 @@ export default function Reviews() {
           <div className="mb-10">
             <ScrollReveal variant="fade-in" duration={500}>
               <div className="flex items-center gap-2 mb-4">
-                <Award size={16} className="text-[#00a896]" />
-                <span className="text-xs font-bold text-[#028090] uppercase tracking-widest">Istaknute recenzije</span>
+                <Award size={16} className="text-brand-teal-light" />
+                <span className="text-xs font-bold text-brand-teal uppercase tracking-widest">Istaknute recenzije</span>
               </div>
             </ScrollReveal>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -106,8 +106,8 @@ export default function Reviews() {
         <ScrollReveal variant="fade-up" duration={800} delay={200}>
           <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 max-w-xl mx-auto">
             <div className="flex items-center gap-2 mb-5">
-              <MessageSquare size={18} className="text-[#00a896]" />
-              <h3 className="font-bold text-[#10375c] text-lg">Ostavite recenziju</h3>
+              <MessageSquare size={18} className="text-brand-teal-light" />
+              <h3 className="font-bold text-brand-navy text-lg">Ostavite recenziju</h3>
             </div>
 
             {submitted ? (
@@ -122,7 +122,7 @@ export default function Reviews() {
                   placeholder="Vaše ime"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition"
+                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition"
                 />
                 <div>
                   <p className="text-xs text-gray-500 mb-1.5">Ocjena:</p>
@@ -149,13 +149,13 @@ export default function Reviews() {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   rows={4}
-                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition resize-none"
+                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition resize-none"
                 />
                 {error && <p className="text-red-500 text-xs">{error}</p>}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="bg-gradient-to-r from-[#10375c] to-[#028090] hover:from-[#028090] hover:to-[#00a896] text-white font-semibold py-3 rounded-xl text-sm transition-all disabled:opacity-60"
+                  className="bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-3 rounded-xl text-sm transition-all disabled:opacity-60"
                 >
                   {submitting ? 'Šalje se...' : 'Pošaljite recenziju'}
                 </button>
@@ -173,7 +173,7 @@ function ReviewCard({ review, featured }: { review: Review; featured?: boolean }
   return (
     <div
       className={`rounded-2xl p-5 ${featured
-          ? 'bg-gradient-to-br from-[#10375c] to-[#028090] text-white shadow-xl border border-white/10'
+          ? 'bg-gradient-brand text-white shadow-xl border border-white/10'
           : 'bg-white text-gray-800 shadow border border-gray-100'
         }`}
     >
@@ -190,7 +190,7 @@ function ReviewCard({ review, featured }: { review: Review; featured?: boolean }
         "{review.comment}"
       </p>
       <div className="flex items-center justify-between">
-        <span className={`font-bold text-sm ${featured ? 'text-white' : 'text-[#10375c]'}`}>{review.name}</span>
+        <span className={`font-bold text-sm ${featured ? 'text-white' : 'text-brand-navy'}`}>{review.name}</span>
         <span className={`text-xs ${featured ? 'text-white/50' : 'text-gray-400'}`}>{date}</span>
       </div>
     </div>

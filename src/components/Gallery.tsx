@@ -15,12 +15,12 @@ const GALLERY_IMAGES = [
 
 export default function Gallery() {
   return (
-    <section id="galerija" className="bg-white py-20 px-4 sm:px-6 lg:px-8">
+    <section id="galerija" className="section-anchor bg-white py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <ScrollReveal variant="fade-up" duration={700}>
           <div className="text-center mb-10">
-            <span className="inline-block text-[#00a896] text-xs font-bold tracking-widest uppercase mb-3">Galerija</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#10375c] mb-3">
+            <span className="inline-block text-brand-teal-light text-xs font-bold tracking-widest uppercase mb-3">Galerija</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
               Uvjerite se u kvalitet naših usluga
             </h2>
             <p className="text-gray-500 text-base max-w-xl mx-auto">
@@ -44,7 +44,7 @@ export default function Gallery() {
                     (e.target as HTMLImageElement).style.display = 'none';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#10375c]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
                   <div className="flex items-center gap-1.5">
                     <ImageIcon size={12} className="text-white" />
                     <span className="text-white text-xs font-medium">{img.alt}</span>
@@ -59,11 +59,10 @@ export default function Gallery() {
         <ScrollReveal variant="zoom-in" duration={800} delay={100}>
           <div className="max-w-sm mx-auto">
             <div
-              className="relative rounded-3xl overflow-hidden border-4 border-[#10375c] shadow-2xl"
-              style={{ aspectRatio: '9/16', background: 'linear-gradient(135deg, #10375c, #028090)' }}
+              className="relative rounded-3xl overflow-hidden border-4 border-brand-navy shadow-2xl bg-gradient-brand"
+              style={{ aspectRatio: '9/16' }}
             >
-              {/* Phone notch */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#10375c] rounded-b-2xl z-20" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-brand-navy rounded-b-2xl z-20" />
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
                 <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-4">
                   <Play size={28} className="text-white ml-1" />

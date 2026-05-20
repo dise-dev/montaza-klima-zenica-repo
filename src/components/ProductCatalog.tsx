@@ -18,13 +18,13 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
   const noProducts = filtered.length === 0;
 
   return (
-    <section id="ponuda" className="bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
+    <section id="ponuda" className="section-anchor bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <ScrollReveal variant="fade-up" duration={700}>
           <div className="text-center mb-10">
-            <span className="inline-block text-[#00a896] text-xs font-bold tracking-widest uppercase mb-3">Naša ponuda</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#10375c] mb-3">
+            <span className="inline-block text-brand-teal-light text-xs font-bold tracking-widest uppercase mb-3">Naša ponuda</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
               Odaberite klima uređaj po želji
             </h2>
             <p className="text-gray-500 text-base max-w-xl mx-auto">
@@ -41,8 +41,8 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
                 key={brand}
                 onClick={() => setActiveBrand(brand)}
                 className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 border ${activeBrand === brand
-                    ? 'bg-[#10375c] text-white border-[#10375c] shadow-md'
-                    : 'bg-white text-[#10375c] border-[#10375c]/20 hover:border-[#00a896] hover:text-[#00a896]'
+                    ? 'bg-brand-navy text-white border-brand-navy shadow-md'
+                    : 'bg-white text-brand-navy border-brand-navy/20 hover:border-brand-teal-light hover:text-brand-teal-light'
                   }`}
               >
                 {brand}

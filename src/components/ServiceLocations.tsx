@@ -5,13 +5,13 @@ const LOCATIONS = ['Zenica', 'Nemila', 'Kakanj', 'Travnik', 'Busovača', 'i okol
 
 export default function ServiceLocations() {
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="podrucje" className="section-anchor py-16 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-5xl mx-auto text-center">
         <ScrollReveal variant="fade-up" duration={700}>
-          <span className="inline-block text-[#00a896] text-xs font-bold tracking-widest uppercase mb-3">Podrucje rada</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#10375c] mb-3">
-            Gdje vršimo usluge?
-          </h2>
+          <span className="inline-block text-brand-teal-light text-xs font-bold tracking-widest uppercase mb-3">
+            Područje rada
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">Gdje vršimo usluge?</h2>
           <p className="text-gray-500 text-sm max-w-md mx-auto mb-10">
             Aktivno primamo narudžbe i vršimo montažu u sljedećim lokacijama:
           </p>
@@ -20,10 +20,8 @@ export default function ServiceLocations() {
         <div className="flex flex-wrap justify-center gap-3">
           {LOCATIONS.map((loc, idx) => (
             <ScrollReveal key={loc} variant="zoom-in" duration={500} delay={idx * 50}>
-              <div
-                className="flex items-center gap-2 bg-gradient-to-br from-[#10375c] to-[#028090] text-white px-5 py-2.5 rounded-full shadow-md text-sm font-semibold"
-              >
-                <MapPin size={14} className="text-[#00a896] flex-shrink-0" />
+              <div className="flex items-center gap-2 bg-gradient-brand text-white px-5 py-2.5 rounded-full shadow-md text-sm font-semibold">
+                <MapPin size={14} className="text-brand-teal-light flex-shrink-0" />
                 {loc}
               </div>
             </ScrollReveal>
@@ -38,7 +36,7 @@ export default function ServiceLocations() {
           ].map((s, idx) => (
             <ScrollReveal key={s.label} variant="fade-up" duration={600} delay={200 + idx * 100}>
               <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow duration-300">
-                <div className="text-3xl font-extrabold text-[#10375c]">{s.value}</div>
+                <div className="text-3xl font-extrabold text-brand-navy">{s.value}</div>
                 <div className="text-gray-500 text-sm mt-1">{s.label}</div>
               </div>
             </ScrollReveal>
@@ -48,4 +46,3 @@ export default function ServiceLocations() {
     </section>
   );
 }
-

@@ -3,7 +3,7 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer style={{ background: 'linear-gradient(135deg, #10375c 0%, #1b4365 60%, #028090 100%)' }} className="py-16 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-gradient-footer py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
           {/* Brand column */}
@@ -12,7 +12,7 @@ export default function Footer() {
               <Logo size={48} />
               <div>
                 <p className="text-white font-bold text-base tracking-widest uppercase">MONTAŽA KLIMA</p>
-                <p className="text-[#00a896] font-semibold text-sm tracking-widest uppercase">ZENICA</p>
+                <p className="text-brand-teal-light font-semibold text-sm tracking-widest uppercase">ZENICA</p>
               </div>
             </div>
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">
@@ -29,9 +29,9 @@ export default function Footer() {
                 href="https://www.facebook.com/zdravljeikvaliteta"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/70 hover:text-[#00a896] transition-colors group"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-teal-light transition-colors group"
               >
-                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-[#00a896]/20 border border-white/10 flex items-center justify-center transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-brand-teal-light/20 border border-white/10 flex items-center justify-center transition-colors">
                   <Facebook size={16} />
                 </div>
                 <div>
@@ -42,9 +42,9 @@ export default function Footer() {
 
               <a
                 href="mailto:montazaklimazenica@gmail.com"
-                className="flex items-center gap-3 text-white/70 hover:text-[#00a896] transition-colors group"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-teal-light transition-colors group"
               >
-                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-[#00a896]/20 border border-white/10 flex items-center justify-center transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-brand-teal-light/20 border border-white/10 flex items-center justify-center transition-colors">
                   <Mail size={16} />
                 </div>
                 <div>
@@ -57,9 +57,9 @@ export default function Footer() {
                 href="https://wa.me/38762053335"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/70 hover:text-[#00a896] transition-colors group"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-teal-light transition-colors group"
               >
-                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-[#00a896]/20 border border-white/10 flex items-center justify-center transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white/5 group-hover:bg-brand-teal-light/20 border border-white/10 flex items-center justify-center transition-colors">
                   <Phone size={16} />
                 </div>
                 <div>
@@ -92,7 +92,7 @@ export default function Footer() {
                 'Savjetovanje i ponude',
               ].map((s) => (
                 <li key={s} className="flex items-center gap-2 text-white/60 text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00a896] flex-shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-light flex-shrink-0" />
                   {s}
                 </li>
               ))}

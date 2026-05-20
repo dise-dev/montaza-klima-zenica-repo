@@ -21,7 +21,7 @@ const points = [
     desc: 'Dubinska dezinfekcija i čišćenje postojećih klima.',
   },
   {
-    icon: <Shield size={20} className="text-[#00a896]" />,
+    icon: <Shield size={20} className="text-brand-teal-light" />,
     title: 'SIGURNOST',
     desc: 'Ovlašteni smo servis za vrhunske brendove.',
   },
@@ -29,16 +29,13 @@ const points = [
 
 export default function CTASection({ onNavigateContact }: CTASectionProps) {
   return (
-    <section
-      className="py-20 px-4 sm:px-6 lg:px-8"
-      style={{ background: 'linear-gradient(135deg, #10375c 0%, #1b4365 50%, #028090 100%)' }}
-    >
+    <section id="zasto-mi" className="section-anchor py-20 px-4 sm:px-6 lg:px-8 bg-gradient-cta">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <span className="inline-block text-[#00a896] text-xs font-bold tracking-widest uppercase mb-3">Zašto mi?</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Vaš komfor je naš posao
-          </h2>
+          <span className="inline-block text-brand-teal-light text-xs font-bold tracking-widest uppercase mb-3">
+            Zašto mi?
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">Vaš komfor je naš posao</h2>
           <p className="text-white/60 text-base max-w-lg mx-auto">
             Profesionalna usluga od savjetovanja do montaže — sve na jednom mjestu.
           </p>
@@ -62,12 +59,10 @@ export default function CTASection({ onNavigateContact }: CTASectionProps) {
         </div>
 
         <div className="text-center">
-          <p className="text-white/80 text-lg font-light mb-6 italic">
-            "Rezervišite svoj termin odmah!"
-          </p>
+          <p className="text-white/80 text-lg font-light mb-6 italic">&quot;Rezervišite svoj termin odmah!&quot;</p>
           <button
             onClick={onNavigateContact}
-            className="inline-flex items-center gap-2 bg-[#00a896] hover:bg-[#028090] text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-2xl hover:shadow-[#00a896]/40 hover:scale-105"
+            className="inline-flex items-center gap-2 bg-brand-teal-light hover:bg-brand-teal text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-2xl hover:shadow-brand-teal-light/40 hover:scale-105"
           >
             Rezervišite Termin
             <ArrowRight size={18} />

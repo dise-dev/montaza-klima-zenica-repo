@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
 import ServiceLocations from './components/ServiceLocations';
 import CTASection from './components/CTASection';
-import Reviews from './components/Reviews';
 import Gallery from './components/Gallery';
+import Reviews from './components/Reviews';
+import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
 import ScrollReveal from './components/ScrollReveal';
@@ -13,6 +14,16 @@ import ScrollReveal from './components/ScrollReveal';
 export default function App() {
   const [showContact, setShowContact] = useState(false);
   const [preselectedBrand, setPreselectedBrand] = useState<string>();
+
+  useEffect(() => {
+    if (showContact) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [showContact]);
 
   const handleReserve = (brand: string) => {
     setPreselectedBrand(brand);
@@ -23,18 +34,6 @@ export default function App() {
     setPreselectedBrand(undefined);
     setShowContact(true);
   };
-
-  if (showContact) {
-    return (
-      <ContactPage
-        preselectedBrand={preselectedBrand}
-        onClose={() => {
-          setShowContact(false);
-          setPreselectedBrand(undefined);
-        }}
-      />
-    );
-  }
 
   return (
     <div className="bg-white overflow-x-hidden">
@@ -54,14 +53,28 @@ export default function App() {
       </ScrollReveal>
 
       <ScrollReveal variant="fade-up" duration={800}>
+        <Gallery />
+      </ScrollReveal>
+
+      <ScrollReveal variant="fade-up" duration={800}>
         <Reviews />
       </ScrollReveal>
 
       <ScrollReveal variant="fade-up" duration={800}>
-        <Gallery />
+        <FAQ />
       </ScrollReveal>
 
       <Footer />
+
+      {showContact && (
+        <ContactPage
+          preselectedBrand={preselectedBrand}
+          onClose={() => {
+            setShowContact(false);
+            setPreselectedBrand(undefined);
+          }}
+        />
+      )}
     </div>
   );
 }

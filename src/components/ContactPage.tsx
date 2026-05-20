@@ -24,7 +24,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
     'Kupovina i ugradnja nove klime',
     'Servis i punjenje',
     'Čišćenje i dezinfekcija',
-    'Troubleshooting/Kvarovi',
+    'Dijagnostika i kvarovi',
   ];
 
   async function handleAuthSubmit(e: React.FormEvent) {
@@ -86,22 +86,30 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        {/* Close button */}
+    <div
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        className="relative bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-dialog-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 text-gray-600 p-2 rounded-lg transition"
+          className="absolute top-4 right-4 z-10 bg-gray-100 hover:bg-gray-200 text-gray-600 p-2 rounded-lg transition"
+          aria-label="Zatvori"
         >
           <X size={20} />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
           {/* Left: Auth */}
-          <div
-            className="p-8 md:border-r border-gray-100"
-            style={{ background: 'linear-gradient(135deg, #10375c 0%, #028090 100%)' }}
-          >
+          <div className="p-8 md:border-r border-gray-100 bg-gradient-brand">
             <h2 className="text-2xl font-bold text-white mb-1">Nalog</h2>
             <p className="text-white/60 text-sm mb-6">
               Prijavite se ili kreirajte nalog za bržu komunikaciju
@@ -112,7 +120,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                 onClick={() => { setIsLogin(true); setError(''); }}
                 className={`flex-1 py-2 px-4 rounded-lg font-semibold text-sm transition ${
                   isLogin
-                    ? 'bg-white text-[#10375c]'
+                    ? 'bg-white text-brand-navy'
                     : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'
                 }`}
               >
@@ -122,7 +130,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                 onClick={() => { setIsLogin(false); setError(''); }}
                 className={`flex-1 py-2 px-4 rounded-lg font-semibold text-sm transition ${
                   !isLogin
-                    ? 'bg-white text-[#10375c]'
+                    ? 'bg-white text-brand-navy'
                     : 'bg-white/10 text-white border border-white/20 hover:bg-white/20'
                 }`}
               >
@@ -168,7 +176,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-white text-[#10375c] font-bold py-3 rounded-lg text-sm transition-all hover:shadow-lg disabled:opacity-60 mt-2"
+                className="w-full bg-white text-brand-navy font-bold py-3 rounded-lg text-sm transition-all hover:shadow-lg disabled:opacity-60 mt-2"
               >
                 {submitting ? 'Obrađujem...' : isLogin ? 'Prijavite se' : 'Kreirajte nalog'}
               </button>
@@ -177,7 +185,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
 
           {/* Right: Inquiry form */}
           <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#10375c] mb-1">Upitajte nas</h2>
+            <h2 id="contact-dialog-title" className="text-2xl font-bold text-brand-navy mb-1">Upitajte nas</h2>
             <p className="text-gray-500 text-sm mb-6">
               Popunite formu i mi ćemo vam odgovoriti uskoro
             </p>
@@ -205,7 +213,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                       placeholder="Vaše ime"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition"
+                      className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition"
                     />
                   </div>
                 </div>
@@ -221,7 +229,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                       placeholder="062 XXX XXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition"
+                      className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition"
                     />
                   </div>
                 </div>
@@ -233,7 +241,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                   <select
                     value={serviceCategory}
                     onChange={(e) => setServiceCategory(e.target.value)}
-                    className="w-full border border-gray-200 text-gray-800 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition bg-white"
+                    className="w-full border border-gray-200 text-gray-800 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition bg-white"
                   >
                     {serviceOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -244,7 +252,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                 </div>
 
                 {preselectedBrand && (
-                  <div className="bg-[#00a896]/10 border border-[#00a896]/20 rounded-lg px-3 py-2 text-xs text-[#028090]">
+                  <div className="bg-brand-teal-light/10 border border-brand-teal-light/20 rounded-lg px-3 py-2 text-xs text-brand-teal">
                     Brendovi: <span className="font-bold">{preselectedBrand}</span>
                   </div>
                 )}
@@ -258,7 +266,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={5}
-                    className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#00a896] focus:ring-1 focus:ring-[#00a896] transition resize-none"
+                    className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition resize-none"
                   />
                 </div>
 
@@ -267,7 +275,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-gradient-to-r from-[#10375c] to-[#028090] hover:from-[#028090] hover:to-[#00a896] text-white font-bold py-3 rounded-lg text-sm transition-all disabled:opacity-60"
+                  className="w-full bg-gradient-brand hover:bg-gradient-brand-hover text-white font-bold py-3 rounded-lg text-sm transition-all disabled:opacity-60"
                 >
                   {submitting ? 'Šalje se...' : 'Pošalji upit'}
                 </button>
