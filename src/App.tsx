@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
@@ -75,6 +76,8 @@ export default function App() {
           }}
         />
       )}
+
+      <Analytics />
     </div>
   );
 }
