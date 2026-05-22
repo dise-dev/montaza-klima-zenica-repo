@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://montaza-klima-zenica.vercel.app/sitemap.xml
