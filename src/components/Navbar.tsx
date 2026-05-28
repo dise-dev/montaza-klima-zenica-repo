@@ -33,17 +33,9 @@ export default function Navbar({ onNavigateContact }: NavbarProps) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <a href="#home" className="flex items-center gap-3">
-            <Logo size={44} />
-            <div className="flex flex-col leading-tight">
-              <span className="text-white font-bold text-sm sm:text-base tracking-widest uppercase">
-                MONTAŽA KLIMA
-              </span>
-              <span className="text-brand-teal-light font-semibold text-xs sm:text-sm tracking-widest uppercase">
-                ZENICA
-              </span>
-            </div>
+        <div className="flex items-center justify-between min-h-22 sm:min-h-22 md:min-h-30 py-1">
+          <a href="#home" className="flex items-center">
+            <Logo className="h-22 sm:h-22 md:h-30" />
           </a>
 
           <div className="hidden xl:flex items-center gap-5">

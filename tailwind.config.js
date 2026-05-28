@@ -3,6 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      spacing: {
+        22: '5.5rem',
+        30: '7.5rem',
+      },
       colors: {
         brand: {
           navy: '#10375c',

@@ -7,14 +7,8 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
           {/* Brand column */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <Logo size={48} />
-              <div>
-                <p className="text-white font-bold text-base tracking-widest uppercase">MONTAŽA KLIMA</p>
-                <p className="text-brand-teal-light font-semibold text-sm tracking-widest uppercase">ZENICA</p>
-              </div>
-            </div>
+          <div className="flex flex-col gap-4 items-start">
+            <Logo size={128} />
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">
               Profesionalna montaža, servis i prodaja klima uređaja u Zenici i okolini.
               Vaš komfor — naš prioritet.

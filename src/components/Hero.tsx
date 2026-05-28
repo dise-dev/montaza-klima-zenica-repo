@@ -63,7 +63,7 @@ export default function Hero({ onNavigateContact }: HeroProps) {
           {[
             { icon: <Zap size={18} />, value: '48h', label: 'Brza montaža' },
             { icon: <Shield size={18} />, value: '5★', label: 'Garancija kvaliteta' },
-            { icon: <Wind size={18} />, value: '8+', label: 'Brendova u ponudi' },
+            { icon: <Wind size={18} />, value: '8', label: 'Brendova u ponudi' },
           ].map((stat) => (
             <div
               key={stat.label}

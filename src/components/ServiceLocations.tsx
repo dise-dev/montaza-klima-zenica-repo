@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
-const LOCATIONS = ['Zenica', 'Nemila', 'Kakanj', 'Travnik', 'Busovača', 'i okolina'];
+const LOCATIONS = ['Zenica', 'Sarajevo', 'Kakanj', 'Travnik', 'Busovača', 'Visoko'];
 
 export default function ServiceLocations() {
   return (
@@ -30,7 +30,7 @@ export default function ServiceLocations() {
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
           {[
-            { value: '200+', label: 'Uspješnih montaža' },
+            { value: '500+', label: 'Uspješnih montaža' },
             { value: '6', label: 'Područja djelovanja' },
             { value: '100%', label: 'Zadovoljnih klijenata' },
           ].map((s, idx) => (
