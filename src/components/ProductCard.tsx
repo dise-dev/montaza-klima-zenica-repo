@@ -1,5 +1,7 @@
-import { Wifi, Thermometer, Shield, Zap } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { Product } from '../data/products';
+import { productImageSrc } from '../data/products';
 
 type ProductCardProps = {
   product: Product;
@@ -13,15 +15,34 @@ const energyColor: Record<string, string> = {
 };
 
 export default function ProductCard({ product, onReserve }: ProductCardProps) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  const specLine = [
+    `Grijanje do ${product.heatingMinC}°C`,
+    `${product.kw} kW (do ${product.areaSqm} m²)`,
+    product.wifi ? 'WiFi' : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
-    <div className="relative flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 group">
+    <div className="relative flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 group h-full">
       <div className="h-1 w-full bg-gradient-card-bar" />
 
       {product.badge && (
-        <div className="absolute top-4 right-4 bg-brand-teal-light text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+        <div className="absolute top-4 right-4 z-10 bg-brand-teal-light text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
           {product.badge}
         </div>
       )}
+
+      <div className="relative aspect-[4/3] bg-gray-50">
+        <img
+          src={productImageSrc(product.image)}
+          alt={`${product.brand} ${product.model}`}
+          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+      </div>
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-start justify-between mb-1">
@@ -33,38 +54,14 @@ export default function ProductCard({ product, onReserve }: ProductCardProps) {
           </span>
         </div>
 
-        <h3 className="text-gray-900 font-bold text-base mb-3 leading-tight">{product.model}</h3>
+        <h3 className="text-gray-900 font-bold text-base mb-1 leading-tight">{product.model}</h3>
+        <p className="text-[11px] text-gray-500 mb-4">{specLine}</p>
 
-        <div className="flex flex-col gap-1.5 mb-4">
-          <div className="flex items-center gap-2 text-gray-600 text-xs">
-            <Thermometer size={13} className="text-brand-teal flex-shrink-0" />
-            <span>Grijanje do {product.heatingMinC}°C</span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600 text-xs">
-            <Zap size={13} className="text-brand-teal flex-shrink-0" />
-            <span>
-              {product.kw} kW (do {product.areaSqm} m²)
-            </span>
-          </div>
-          {product.wifi && (
-            <div className="flex items-center gap-2 text-gray-600 text-xs">
-              <Wifi size={13} className="text-brand-teal flex-shrink-0" />
-              <span>WiFi upravljanje</span>
-            </div>
-          )}
-          <div className="flex items-center gap-2 text-gray-600 text-xs">
-            <Shield size={13} className="text-brand-teal flex-shrink-0" />
-            <span>Garancija: {product.warranty}</span>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-100 pt-3 mb-3 mt-auto">
-          <div>
-            <p className="text-[10px] text-gray-400 uppercase tracking-wide">Cijena sa ugradnjom</p>
-            <p className="text-2xl font-extrabold text-brand-navy">
-              {product.price} <span className="text-base font-semibold">KM</span>
-            </p>
-          </div>
+        <div className="border-t border-gray-100 pt-3 mb-3">
+          <p className="text-[10px] text-gray-400 uppercase tracking-wide">Cijena sa ugradnjom</p>
+          <p className="text-2xl font-extrabold text-brand-navy">
+            {product.price} <span className="text-base font-semibold">KM</span>
+          </p>
         </div>
 
         <p className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 rounded-lg px-2.5 py-1.5 mb-3 text-center">
@@ -72,10 +69,32 @@ export default function ProductCard({ product, onReserve }: ProductCardProps) {
         </p>
 
         <button
-          onClick={() => onReserve(product.brand)}
-          className="w-full bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg group-hover:scale-[1.02]"
+          type="button"
+          onClick={() => setDetailsOpen((open) => !open)}
+          aria-expanded={detailsOpen}
+          className="w-full flex items-center justify-center gap-1.5 border border-brand-navy/15 text-brand-navy font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 hover:bg-gray-50 mb-2"
         >
-          Rezervišite uz Montažu
+          {detailsOpen ? 'Sakrij detalje' : 'Prikaži detalje'}
+          <ChevronDown
+            size={16}
+            className={`transition-transform duration-200 ${detailsOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        {detailsOpen && (
+          <div className="mb-3 text-xs text-gray-600 leading-relaxed space-y-3 max-h-56 overflow-y-auto pr-1">
+            {product.details.split('\n\n').map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onReserve(product.brand)}
+          className="w-full mt-auto bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg group-hover:scale-[1.02]"
+        >
+          Naruči uz montažu
         </button>
       </div>
     </div>
