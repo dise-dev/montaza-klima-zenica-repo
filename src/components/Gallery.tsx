@@ -2,15 +2,15 @@ import { Play, Image as ImageIcon } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 const GALLERY_IMAGES = [
-  { src: 'https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Montaža klima uređaja' },
-  { src: 'https://images.pexels.com/photos/8005397/pexels-photo-8005397.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Unutarnja jedinica' },
-  { src: 'https://images.pexels.com/photos/4489750/pexels-photo-4489750.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Vanjska jedinica' },
-  { src: 'https://images.pexels.com/photos/7218530/pexels-photo-7218530.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Servisiranje klime' },
-  { src: 'https://images.pexels.com/photos/6863179/pexels-photo-6863179.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Čišćenje klima uređaja' },
-  { src: 'https://images.pexels.com/photos/4489751/pexels-photo-4489751.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Profesionalna ugradnja' },
-  { src: 'https://images.pexels.com/photos/7218008/pexels-photo-7218008.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Stambena ugradnja' },
-  { src: 'https://images.pexels.com/photos/3760529/pexels-photo-3760529.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Poslovni prostor' },
-  { src: 'https://images.pexels.com/photos/7218535/pexels-photo-7218535.jpeg?auto=compress&cs=tinysrgb&w=600', alt: 'Detalji montaže' },
+  { src: '../public/gallery/Azuri-outdoor-unit.jpg', alt: 'Klima Azuri vanjska jedinica' },
+  { src: '../public/gallery/Azuri-indoor-unit.jpg', alt: 'Klima Azuri unutarnja jedinica' },
+  { src: '../public/gallery/Gree-outdoor-unit.jpg', alt: 'Klima Gree vanjska jedinica' },
+  { src: '../public/gallery/Gree-indoor-unit.jpg', alt: 'Klima Gree unutarnja jedinica' },
+  { src: '../public/gallery/HiSense-outdoor-unit.jpg', alt: 'Klima HiSense vanjska jedinica' },
+  { src: '../public/gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
+  { src: '../public/gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
+  { src: '../public/gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
+  { src: '../public/gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
 ];
 
 export default function Gallery() {
