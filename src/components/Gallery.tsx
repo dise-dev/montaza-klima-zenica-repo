@@ -2,15 +2,15 @@ import { Play, Image as ImageIcon } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 const GALLERY_IMAGES = [
-  { src: '../public/gallery/Azuri-outdoor-unit.jpg', alt: 'Klima Azuri vanjska jedinica' },
-  { src: '../public/gallery/Azuri-indoor-unit.jpg', alt: 'Klima Azuri unutarnja jedinica' },
-  { src: '../public/gallery/Gree-outdoor-unit.jpg', alt: 'Klima Gree vanjska jedinica' },
-  { src: '../public/gallery/Gree-indoor-unit.jpg', alt: 'Klima Gree unutarnja jedinica' },
-  { src: '../public/gallery/HiSense-outdoor-unit.jpg', alt: 'Klima HiSense vanjska jedinica' },
-  { src: '../public/gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
-  { src: '../public/gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
-  { src: '../public/gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
-  { src: '../public/gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
+  { src: 'gallery/Azuri-outdoor-unit.jpg', alt: 'Klima Azuri vanjska jedinica' },
+  { src: 'gallery/Azuri-indoor-unit.jpg', alt: 'Klima Azuri unutarnja jedinica' },
+  { src: 'gallery/Gree-outdoor-unit.jpg', alt: 'Klima Gree vanjska jedinica' },
+  { src: 'gallery/Gree-indoor-unit.jpg', alt: 'Klima Gree unutarnja jedinica' },
+  { src: 'gallery/HiSense-outdoor-unit.jpg', alt: 'Klima HiSense vanjska jedinica' },
+  { src: 'gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
+  { src: 'gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
+  { src: 'gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
+  { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
 ];
 
 export default function Gallery() {
