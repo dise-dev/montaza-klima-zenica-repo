@@ -1,19 +1,24 @@
 import { useState } from 'react';
-import { Mail, Lock, Phone, User, MessageSquare, X } from 'lucide-react';
+import { Mail, Lock, Phone, User, MessageSquare, X, MapPin, Home } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import type { Inquiry } from '../lib/supabase';
+
+const CITIES = ['Zenica', 'Sarajevo', 'Kakanj', 'Travnik', 'Busovača', 'Visoko'];
 
 type ContactPageProps = {
   preselectedBrand?: string;
+  preselectedModel?: string;
+  preselectedPrice?: number;
   onClose: () => void;
 };
 
-export default function ContactPage({ preselectedBrand, onClose }: ContactPageProps) {
+export default function ContactPage({ preselectedBrand, preselectedModel, preselectedPrice, onClose }: ContactPageProps) {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState(CITIES[0]);
   const [serviceCategory, setServiceCategory] = useState('Kupovina i ugradnja nove klime');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -49,25 +54,32 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
     }
   }
 
-  async function handleInquirySubmit(e: React.FormEvent) {
+  async function handleOrderSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !message.trim()) {
-      setError('Popunite sva polja.');
+    if (!name.trim() || !phone.trim() || !address.trim() || !city) {
+      setError('Popunite sva obavezna polja.');
       return;
     }
 
     setError('');
     setSubmitting(true);
 
-    const inquiry: Inquiry = {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    const order = {
+      user_id: user?.id ?? null,
       name: name.trim(),
       phone: phone.trim(),
+      address: address.trim(),
+      city,
       service_category: serviceCategory,
-      message: message.trim(),
       ac_brand: preselectedBrand || null,
+      ac_model: preselectedModel || null,
+      ac_price: preselectedPrice ?? null,
+      message: message.trim(),
     };
 
-    const { error: dbErr } = await supabase.from('inquiries').insert([inquiry]);
+    const { error: dbErr } = await supabase.from('orders').insert([order]);
     setSubmitting(false);
 
     if (dbErr) {
@@ -78,6 +90,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
     setSuccess(true);
     setName('');
     setPhone('');
+    setAddress('');
     setMessage('');
     setTimeout(() => {
       setSuccess(false);
@@ -183,12 +196,21 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
             </form>
           </div>
 
-          {/* Right: Inquiry form */}
+          {/* Right: Order form */}
           <div className="p-8">
-            <h2 id="contact-dialog-title" className="text-2xl font-bold text-brand-navy mb-1">Upitajte nas</h2>
+            <h2 id="contact-dialog-title" className="text-2xl font-bold text-brand-navy mb-1">Naručite uz montažu</h2>
             <p className="text-gray-500 text-sm mb-6">
-              Popunite formu i mi ćemo vam odgovoriti uskoro
+              Popunite formu i mi ćemo vas kontaktirati za dogovor termina
             </p>
+
+            {preselectedBrand && (
+              <div className="bg-brand-teal-light/10 border border-brand-teal-light/20 rounded-lg px-3 py-2 text-xs text-brand-teal mb-4">
+                Odabrani uređaj: <span className="font-bold">{preselectedBrand} {preselectedModel}</span>
+                {preselectedPrice != null && (
+                  <span className="ml-2 font-bold">{preselectedPrice} KM</span>
+                )}
+              </div>
+            )}
 
             {success ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -197,14 +219,14 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                 </div>
                 <p className="text-emerald-600 font-bold text-lg mb-1">Hvala!</p>
                 <p className="text-gray-500 text-sm">
-                  Vaš upit je primljen. Kontaktirat ćemo vas uskoro.
+                  Vaša narudžba je primljena. Kontaktirat ćemo vas uskoro.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleInquirySubmit} className="flex flex-col gap-4">
+              <form onSubmit={handleOrderSubmit} className="flex flex-col gap-3.5">
                 <div>
                   <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
-                    Ime
+                    Ime *
                   </label>
                   <div className="relative">
                     <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -220,7 +242,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
 
                 <div>
                   <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
-                    Telefon
+                    Telefon *
                   </label>
                   <div className="relative">
                     <Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -236,6 +258,40 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
 
                 <div>
                   <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
+                    Adresa *
+                  </label>
+                  <div className="relative">
+                    <Home size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <input
+                      type="text"
+                      placeholder="Ulica i broj"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
+                    Grad *
+                  </label>
+                  <div className="relative">
+                    <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <select
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="w-full border border-gray-200 text-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition bg-white appearance-none"
+                    >
+                      {CITIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
                     Vrsta usluge
                   </label>
                   <select
@@ -244,18 +300,10 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                     className="w-full border border-gray-200 text-gray-800 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition bg-white"
                   >
                     {serviceOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
+                      <option key={opt} value={opt}>{opt}</option>
                     ))}
                   </select>
                 </div>
-
-                {preselectedBrand && (
-                  <div className="bg-brand-teal-light/10 border border-brand-teal-light/20 rounded-lg px-3 py-2 text-xs text-brand-teal">
-                    Brendovi: <span className="font-bold">{preselectedBrand}</span>
-                  </div>
-                )}
 
                 <div>
                   <label className="text-gray-700 text-xs font-bold uppercase tracking-wide block mb-1.5">
@@ -265,7 +313,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                     placeholder="Postavite pitanje o cijenama, montaži ili detaljno opišite problem sa postojećom klimom..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    rows={5}
+                    rows={4}
                     className="w-full border border-gray-200 text-gray-800 placeholder-gray-400 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal-light focus:ring-1 focus:ring-brand-teal-light transition resize-none"
                   />
                 </div>
@@ -277,7 +325,7 @@ export default function ContactPage({ preselectedBrand, onClose }: ContactPagePr
                   disabled={submitting}
                   className="w-full bg-gradient-brand hover:bg-gradient-brand-hover text-white font-bold py-3 rounded-lg text-sm transition-all disabled:opacity-60"
                 >
-                  {submitting ? 'Šalje se...' : 'Pošalji upit'}
+                  {submitting ? 'Šalje se...' : 'Pošalji narudžbu'}
                 </button>
               </form>
             )}

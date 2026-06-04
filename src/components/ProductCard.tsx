@@ -5,7 +5,7 @@ import { productImageSrc } from '../data/products';
 
 type ProductCardProps = {
   product: Product;
-  onReserve: (brand: string) => void;
+  onReserve: (brand: string, model: string, price: number) => void;
 };
 
 const energyColor: Record<string, string> = {
@@ -91,7 +91,7 @@ export default function ProductCard({ product, onReserve }: ProductCardProps) {
 
         <button
           type="button"
-          onClick={() => onReserve(product.brand)}
+          onClick={() => onReserve(product.brand, product.model, product.price)}
           className="w-full mt-auto bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg group-hover:scale-[1.02]"
         >
           Naruči uz montažu

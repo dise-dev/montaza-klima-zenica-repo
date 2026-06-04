@@ -5,7 +5,7 @@ import { Package } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 type ProductCatalogProps = {
-  onReserve: (brand: string) => void;
+  onReserve: (brand: string, model: string, price: number) => void;
 };
 
 function useIsDesktop() {
