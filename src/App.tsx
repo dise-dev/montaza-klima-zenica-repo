@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { supabase, ADMIN_EMAIL } from './lib/supabase';
 import Navbar from './components/Navbar';
@@ -11,18 +12,15 @@ import Reviews from './components/Reviews';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
+import AdminLogin from './components/AdminLogin';
 import AdminPage from './components/AdminPage';
 import ScrollReveal from './components/ScrollReveal';
 
-type View = 'landing' | 'admin';
-
-export default function App() {
-  const [view, setView] = useState<View>('landing');
+function LandingPage() {
   const [showContact, setShowContact] = useState(false);
   const [preselectedBrand, setPreselectedBrand] = useState<string>();
   const [preselectedModel, setPreselectedModel] = useState<string>();
   const [preselectedPrice, setPreselectedPrice] = useState<number>();
-  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (showContact) {
@@ -33,18 +31,6 @@ export default function App() {
       };
     }
   }, [showContact]);
-
-  useEffect(() => {
-    async function checkAdmin() {
-      const { data: { session } } = await supabase.auth.getSession();
-      setIsAdmin(session?.user?.email === ADMIN_EMAIL);
-    }
-    checkAdmin();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-      checkAdmin();
-    });
-    return () => subscription.unsubscribe();
-  }, []);
 
   const handleReserve = (brand: string, model: string, price: number) => {
     setPreselectedBrand(brand);
@@ -59,10 +45,6 @@ export default function App() {
     setPreselectedPrice(undefined);
     setShowContact(true);
   };
-
-  if (view === 'admin') {
-    return <AdminPage onBack={() => setView('landing')} />;
-  }
 
   return (
     <div className="bg-white overflow-x-hidden">
@@ -95,16 +77,6 @@ export default function App() {
 
       <Footer />
 
-      {/* Admin floating button - only visible when logged in as admin */}
-      {isAdmin && (
-        <button
-          onClick={() => setView('admin')}
-          className="fixed bottom-6 right-6 z-40 bg-brand-navy hover:bg-brand-teal text-white font-bold px-5 py-3 rounded-xl text-sm shadow-2xl hover:shadow-brand-teal-light/40 transition-all hover:scale-105"
-        >
-          Administracija
-        </button>
-      )}
-
       {showContact && (
         <ContactPage
           preselectedBrand={preselectedBrand}
@@ -118,8 +90,55 @@ export default function App() {
           }}
         />
       )}
-
-      <Analytics />
     </div>
+  );
+}
+
+function AdminRoute() {
+  const [checking, setChecking] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    async function check() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user?.email === ADMIN_EMAIL) {
+        setIsAdmin(true);
+      }
+      setChecking(false);
+    }
+    check();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAdmin(session?.user?.email === ADMIN_EMAIL);
+      setChecking(false);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (checking) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return <AdminLogin />;
+  }
+
+  return <AdminPage />;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/admin" element={<AdminRoute />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Analytics />
+    </BrowserRouter>
   );
 }

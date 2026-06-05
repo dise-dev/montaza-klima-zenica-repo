@@ -1,11 +1,7 @@
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Package, Phone, MapPin, Home, RefreshCw, Check, Clock, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Package, Phone, MapPin, Home, RefreshCw, Check, Clock, AlertCircle, LogOut } from 'lucide-react';
 import { supabase, ADMIN_EMAIL } from '../lib/supabase';
 import type { Order } from '../lib/supabase';
-
-type AdminPageProps = {
-  onBack: () => void;
-};
 
 const STATUS_OPTIONS = ['Na čekanju', 'Kontaktirano', 'Završeno'];
 
@@ -21,30 +17,15 @@ const statusIcon: Record<string, React.ReactNode> = {
   'Završeno': <Check size={12} />,
 };
 
-export default function AdminPage({ onBack }: AdminPageProps) {
+export default function AdminPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-  const [authorized, setAuthorized] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>('Sve');
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   useEffect(() => {
-    async function checkAuth() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user?.email === ADMIN_EMAIL) {
-        setAuthorized(true);
-      } else {
-        setAuthorized(false);
-        setLoading(false);
-      }
-    }
-    checkAuth();
-  }, []);
-
-  useEffect(() => {
-    if (!authorized) return;
     loadOrders();
-  }, [authorized]);
+  }, []);
 
   async function loadOrders() {
     setLoading(true);
@@ -70,6 +51,11 @@ export default function AdminPage({ onBack }: AdminPageProps) {
     setUpdatingId(null);
   }
 
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    window.location.href = '/admin';
+  }
+
   const filtered = filterStatus === 'Sve'
     ? orders
     : orders.filter((o) => o.status === filterStatus);
@@ -81,41 +67,29 @@ export default function AdminPage({ onBack }: AdminPageProps) {
     zavrseno: orders.filter((o) => o.status === 'Završeno').length,
   };
 
-  if (!authorized && !loading) {
-    return (
-      <div className="min-h-screen bg-gradient-brand flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
-          <AlertCircle size={48} className="text-red-400 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-800 mb-2">Pristup odbijen</h2>
-          <p className="text-gray-500 text-sm mb-6">
-            Samo ovlašteni administrator može pristupiti ovoj stranici.
-            Prijavite se administratorskim nalogom.
-          </p>
-          <button
-            onClick={onBack}
-            className="bg-brand-navy text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition-all hover:bg-brand-teal"
-          >
-            Nazad na početnu
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-gradient-brand py-6 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div>
+            <a
+              href="/"
+              className="flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-3 transition-colors"
+            >
+              <ArrowLeft size={16} />
+              Nazad na početnu
+            </a>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Administracija narudžbi</h1>
+            <p className="text-white/60 text-sm mt-1">Pregled i upravljanje svim pristiglim narudžbama</p>
+          </div>
           <button
-            onClick={onBack}
-            className="flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-4 transition-colors"
+            onClick={handleLogout}
+            className="flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium transition-colors"
           >
-            <ArrowLeft size={16} />
-            Nazad na početnu
+            <LogOut size={16} />
+            Odjavi se
           </button>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Administracija narudžbi</h1>
-          <p className="text-white/60 text-sm mt-1">Pregled i upravljanje svim pristiglim narudžbama</p>
         </div>
       </div>
 
