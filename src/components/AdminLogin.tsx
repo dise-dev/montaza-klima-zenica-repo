@@ -32,6 +32,35 @@ export default function AdminLogin() {
     }
   }
 
+  async function handleRegister(e: React.MouseEvent) {
+    e.preventDefault();
+    setError('');
+
+    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
+      setError('Registracija dozvoljena samo za admin email.');
+      return;
+    }
+    if (!password) {
+      setError('Unesite lozinku.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error: signUpErr } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+      });
+      if (signUpErr) throw signUpErr;
+      setError('');
+      alert('Nalog kreiran. Sada se možete prijaviti.');
+    } catch (err) {
+      setError((err as Error).message || 'Greška pri registraciji.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-brand flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
@@ -89,6 +118,15 @@ export default function AdminLogin() {
             className="w-full bg-gradient-brand hover:bg-gradient-brand-hover text-white font-bold py-3 rounded-lg text-sm transition-all disabled:opacity-60 mt-2"
           >
             {submitting ? 'Prijavljivanje...' : 'Prijavite se'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleRegister}
+            disabled={submitting}
+            className="w-full border border-gray-200 text-gray-600 hover:border-brand-teal-light hover:text-brand-teal font-semibold py-3 rounded-lg text-sm transition-all disabled:opacity-60"
+          >
+            Registracija
           </button>
         </form>
 
