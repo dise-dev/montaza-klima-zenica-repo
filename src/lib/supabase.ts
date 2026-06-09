@@ -12,6 +12,7 @@ export type Review = {
   name: string;
   rating: number;
   comment: string;
+  is_featured: boolean;
   created_at: string;
 };
 

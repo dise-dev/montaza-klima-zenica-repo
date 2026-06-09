@@ -4,14 +4,16 @@ import { supabase } from '../lib/supabase';
 import type { Review } from '../lib/supabase';
 import ScrollReveal from './ScrollReveal';
 
-const SEED_REVIEWS: Review[] = [
-  { id: 's1', name: 'Amir Hadžić', rating: 5, comment: 'Izuzetno profesionalna ekipa! Montaža je obavljena brzo i uredno. Klima radi savršeno, toplo preporučujem!', created_at: '2024-06-10T10:00:00Z' },
-  { id: 's2', name: 'Selma Kovačević', rating: 5, comment: 'Odlična usluga po fer cijeni. Momci su stigli na vrijeme, sve objasnili i ostavili prostor čistim. 5 zvjezdica!', created_at: '2024-07-03T14:30:00Z' },
-  { id: 's3', name: 'Nedžad Bašić', rating: 5, comment: 'Veoma sam zadovoljan. Tražio sam nekoliko ponuda i ova je bila najpovoljnija uz ugradnju. Klima grije odlično i po -15°C.', created_at: '2024-08-15T09:20:00Z' },
-];
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+}
 
 export default function Reviews() {
-  const [reviews, setReviews] = useState<Review[]>(SEED_REVIEWS);
+  const [featured, setFeatured] = useState<Review[]>([]);
   const [name, setName] = useState('');
   const [hoverRating, setHoverRating] = useState(0);
   const [rating, setRating] = useState(5);
@@ -21,21 +23,17 @@ export default function Reviews() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    async function loadReviews() {
+    async function loadFeatured() {
       const { data } = await supabase
         .from('reviews')
         .select('*')
+        .eq('is_featured', true)
         .order('created_at', { ascending: false })
-        .limit(50);
-      if (data && data.length > 0) {
-        setReviews([...SEED_REVIEWS, ...data]);
-      }
+        .limit(3);
+      if (data) setFeatured(data);
     }
-    loadReviews();
+    loadFeatured();
   }, []);
-
-  const top5Star = reviews.filter((r) => r.rating === 5).slice(0, 3);
-  const rest = reviews.filter((r) => !top5Star.find((t) => t.id === r.id));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -45,14 +43,14 @@ export default function Reviews() {
     }
     setSubmitting(true);
     setError('');
-    const newReview = { name: name.trim(), rating, comment: comment.trim() };
-    const { data, error: dbErr } = await supabase.from('reviews').insert([newReview]).select().single();
+    const { error: dbErr } = await supabase
+      .from('reviews')
+      .insert([{ name: name.trim(), rating, comment: comment.trim() }]);
     setSubmitting(false);
     if (dbErr) {
       setError('Greška pri slanju. Pokušajte ponovo.');
       return;
     }
-    if (data) setReviews((prev) => [data, ...prev]);
     setName('');
     setComment('');
     setRating(5);
@@ -72,9 +70,8 @@ export default function Reviews() {
           </div>
         </ScrollReveal>
 
-        {/* Top 3 pinned */}
-        {top5Star.length > 0 && (
-          <div className="mb-10">
+        {featured.length > 0 && (
+          <div className="mb-12">
             <ScrollReveal variant="fade-in" duration={500}>
               <div className="flex items-center gap-2 mb-4">
                 <Award size={16} className="text-brand-teal-light" />
@@ -82,27 +79,15 @@ export default function Reviews() {
               </div>
             </ScrollReveal>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {top5Star.map((r, idx) => (
+              {featured.map((r, idx) => (
                 <ScrollReveal key={r.id} variant="fade-up" duration={600} delay={idx * 100}>
-                  <ReviewCard review={r} featured />
+                  <ReviewCard review={r} />
                 </ScrollReveal>
               ))}
             </div>
           </div>
         )}
 
-        {/* Rest */}
-        {rest.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-            {rest.map((r, idx) => (
-              <ScrollReveal key={r.id} variant="fade-up" duration={600} delay={idx * 100}>
-                <ReviewCard review={r} />
-              </ScrollReveal>
-            ))}
-          </div>
-        )}
-
-        {/* Submit form */}
         <ScrollReveal variant="fade-up" duration={800} delay={200}>
           <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 max-w-xl mx-auto">
             <div className="flex items-center gap-2 mb-5">
@@ -112,7 +97,7 @@ export default function Reviews() {
 
             {submitted ? (
               <div className="text-center py-6">
-                <div className="text-emerald-500 text-4xl mb-2">✓</div>
+                <div className="text-emerald-500 text-4xl mb-2">&#10003;</div>
                 <p className="text-emerald-600 font-semibold">Hvala na recenziji!</p>
               </div>
             ) : (
@@ -168,30 +153,24 @@ export default function Reviews() {
   );
 }
 
-function ReviewCard({ review, featured }: { review: Review; featured?: boolean }) {
-  const date = new Date(review.created_at).toLocaleDateString('bs-BA', { year: 'numeric', month: 'short', day: 'numeric' });
+function ReviewCard({ review }: { review: Review }) {
   return (
-    <div
-      className={`rounded-2xl p-5 ${featured
-          ? 'bg-gradient-brand text-white shadow-xl border border-white/10'
-          : 'bg-white text-gray-800 shadow border border-gray-100'
-        }`}
-    >
+    <div className="rounded-2xl p-5 bg-gradient-brand text-white shadow-xl border border-white/10">
       <div className="flex items-center gap-0.5 mb-3">
         {[...Array(5)].map((_, i) => (
           <Star
             key={i}
             size={14}
-            className={i < review.rating ? 'text-amber-400 fill-amber-400' : featured ? 'text-white/20' : 'text-gray-200'}
+            className={i < review.rating ? 'text-amber-400 fill-amber-400' : 'text-white/20'}
           />
         ))}
       </div>
-      <p className={`text-sm leading-relaxed mb-4 ${featured ? 'text-white/85' : 'text-gray-600'}`}>
+      <p className="text-sm leading-relaxed mb-4 text-white/85">
         "{review.comment}"
       </p>
       <div className="flex items-center justify-between">
-        <span className={`font-bold text-sm ${featured ? 'text-white' : 'text-brand-navy'}`}>{review.name}</span>
-        <span className={`text-xs ${featured ? 'text-white/50' : 'text-gray-400'}`}>{date}</span>
+        <span className="font-bold text-sm text-white">{review.name}</span>
+        <span className="text-xs text-white/50">{formatDate(review.created_at)}</span>
       </div>
     </div>
   );
