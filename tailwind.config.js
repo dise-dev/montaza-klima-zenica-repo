@@ -18,11 +18,11 @@ export default {
       },
       backgroundImage: {
         'gradient-hero':
-          'linear-gradient(135deg, #10375c 0%, #1b4365 40%, #028090 80%, #00a896 100%)',
+          'linear-gradient(135deg, #10375ced, #1b4365, #028090 80%, #00a896);',
         'gradient-cta':
           'linear-gradient(135deg, #10375c 0%, #1b4365 50%, #028090 100%)',
         'gradient-footer':
-          'linear-gradient(135deg, #10375c 0%, #1b4365 60%, #028090 100%)',
+          'linear-gradient(135deg, #10375ced, #1b4365, #028090 80%, #00a896);',
         'gradient-brand':
           'linear-gradient(135deg, #10375c 0%, #028090 100%)',
         'gradient-brand-hover':

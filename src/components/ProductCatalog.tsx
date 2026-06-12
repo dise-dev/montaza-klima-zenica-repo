@@ -5,7 +5,7 @@ import { Package } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 type ProductCatalogProps = {
-  onReserve: (brand: string) => void;
+  onReserve: (brand: string, model: string, price: number) => void;
 };
 
 function useIsDesktop() {
@@ -124,7 +124,7 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
         )}
 
         {showProductGrid && !noProducts && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-start">
             {filtered.map((product, idx) => (
               <ScrollReveal key={product.id} variant="fade-up" duration={600} delay={idx * 50}>
                 <ProductCard product={product} onReserve={onReserve} />

@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import { supabase, ADMIN_EMAIL } from './lib/supabase';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
@@ -10,11 +12,15 @@ import Reviews from './components/Reviews';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import ContactPage from './components/ContactPage';
+import AdminLogin from './components/AdminLogin';
+import AdminPage from './components/AdminPage';
 import ScrollReveal from './components/ScrollReveal';
 
-export default function App() {
+function LandingPage() {
   const [showContact, setShowContact] = useState(false);
   const [preselectedBrand, setPreselectedBrand] = useState<string>();
+  const [preselectedModel, setPreselectedModel] = useState<string>();
+  const [preselectedPrice, setPreselectedPrice] = useState<number>();
 
   useEffect(() => {
     if (showContact) {
@@ -26,13 +32,17 @@ export default function App() {
     }
   }, [showContact]);
 
-  const handleReserve = (brand: string) => {
+  const handleReserve = (brand: string, model: string, price: number) => {
     setPreselectedBrand(brand);
+    setPreselectedModel(model);
+    setPreselectedPrice(price);
     setShowContact(true);
   };
 
   const handleNavigateContact = () => {
     setPreselectedBrand(undefined);
+    setPreselectedModel(undefined);
+    setPreselectedPrice(undefined);
     setShowContact(true);
   };
 
@@ -70,14 +80,65 @@ export default function App() {
       {showContact && (
         <ContactPage
           preselectedBrand={preselectedBrand}
+          preselectedModel={preselectedModel}
+          preselectedPrice={preselectedPrice}
           onClose={() => {
             setShowContact(false);
             setPreselectedBrand(undefined);
+            setPreselectedModel(undefined);
+            setPreselectedPrice(undefined);
           }}
         />
       )}
-
-      <Analytics />
     </div>
+  );
+}
+
+function AdminRoute() {
+  const [checking, setChecking] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    async function check() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user?.email === ADMIN_EMAIL) {
+        setIsAdmin(true);
+      }
+      setChecking(false);
+    }
+    check();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAdmin(session?.user?.email === ADMIN_EMAIL);
+      setChecking(false);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (checking) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return <AdminLogin />;
+  }
+
+  return <AdminPage />;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/admin" element={<AdminRoute />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Analytics />
+    </BrowserRouter>
   );
 }
