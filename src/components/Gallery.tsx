@@ -10,7 +10,7 @@ const GALLERY_IMAGES = [
   { src: 'gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
   { src: 'gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
   { src: 'gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
-  { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica', className: 'hidden md:block' },
+  { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
 ];
 
 export default function Gallery() {
@@ -32,7 +32,7 @@ export default function Gallery() {
         {/* 3x3 Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
           {GALLERY_IMAGES.map((img, idx) => (
-            <ScrollReveal key={idx} variant="zoom-in" duration={500} delay={idx * 50} className={img.className || ''}>
+            <ScrollReveal key={idx} variant="zoom-in" duration={500} delay={idx * 50}>
               <div
                 className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer"
               >

@@ -9,13 +9,13 @@ const links = [
   { label: 'Zašto mi?', href: '#zasto-mi' },
   { label: 'Galerija', href: '#galerija' },
   { label: 'Recenzije', href: '#recenzije' },
-  { label: 'Često postavljena pitanja', href: '#faq' },
+  { label: 'Cesto postavljena pitanja', href: '#faq' },
 ];
 
 type NavbarProps = {
   onNavigateContact: () => void;
 };
-  
+
 export default function Navbar({ onNavigateContact }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
