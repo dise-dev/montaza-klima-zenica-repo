@@ -10,7 +10,7 @@ const GALLERY_IMAGES = [
   { src: 'gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
   { src: 'gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
   { src: 'gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
-  { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica', className: 'hidden md:block' },
+  { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
 ];
 
 export default function Gallery() {
