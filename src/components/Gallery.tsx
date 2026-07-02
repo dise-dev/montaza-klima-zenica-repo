@@ -34,7 +34,7 @@ export default function Gallery() {
           {GALLERY_IMAGES.map((img, idx) => (
             <ScrollReveal key={idx} variant="zoom-in" duration={500} delay={idx * 50} className={idx === 8 ? 'hidden md:block' : ''}>
               <div
-                className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer ${image.className || ''}"
+                className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer"
               >
                 <img
                   src={img.src}
