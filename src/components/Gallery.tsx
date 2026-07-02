@@ -32,7 +32,7 @@ export default function Gallery() {
         {/* 3x3 Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
           {GALLERY_IMAGES.map((img, idx) => (
-            <ScrollReveal key={idx} variant="zoom-in" duration={500} delay={idx * 50} className={idx === 8 ? 'hidden md:block' : ''}>
+            <ScrollReveal key={idx} variant="zoom-in" duration={500} delay={idx * 50}>
               <div
                 className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer"
               >

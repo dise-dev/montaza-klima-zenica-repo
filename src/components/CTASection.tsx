@@ -59,7 +59,7 @@ export default function CTASection({ onNavigateContact }: CTASectionProps) {
         </div>
 
         <div className="text-center">
-          <p className="text-white/80 text-lg font-light mb-6">Rezervišite svoj termin odmah!</p>
+          <p className="text-white/80 text-lg font-light mb-6 italic">&quot;Rezervišite svoj termin odmah!&quot;</p>
           <button
             onClick={onNavigateContact}
             className="inline-flex items-center gap-2 bg-brand-teal-light hover:bg-brand-teal text-white font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-2xl hover:shadow-brand-teal-light/40 hover:scale-105"
