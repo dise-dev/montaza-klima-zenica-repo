@@ -9,7 +9,7 @@ const links = [
   { label: 'Zašto mi?', href: '#zasto-mi' },
   { label: 'Galerija', href: '#galerija' },
   { label: 'Recenzije', href: '#recenzije' },
-  { label: 'Cesto postavljena pitanja', href: '#faq' },
+  { label: 'Često postavljena pitanja', href: '#faq' },
 ];
 
 type NavbarProps = {
