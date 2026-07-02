@@ -41,7 +41,7 @@ export default function FAQ() {
               FAQ
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
-              Često postavljena pitanja
+              Cesto postavljena pitanja
             </h2>
             <p className="text-gray-500 text-base max-w-lg mx-auto">
               Kratki odgovori na najčešća pitanja prije nego pošaljete upit.
