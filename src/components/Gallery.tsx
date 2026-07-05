@@ -6,15 +6,15 @@ const GALLERY_IMAGES = [
   { src: 'gallery/Azuri-indoor-unit.jpg', alt: 'Klima Azuri unutarnja jedinica' },
   { src: 'gallery/Gree-outdoor-unit.jpg', alt: 'Klima Gree vanjska jedinica' },
   { src: 'gallery/Gree-indoor-unit.jpg', alt: 'Klima Gree unutarnja jedinica' },
-  { src: 'gallery/HiSense-outdoor-unit.jpg', alt: 'Klima HiSense vanjska jedinica' },
+  { src: 'gallery/Gree-outdoor-unit-kineski.jpg', alt: 'Klima Gree vanjska jedinica kineski' },
   { src: 'gallery/HiSense-indoor-unit.jpg', alt: 'Klima HiSense unutarnja jedinica' },
   { src: 'gallery/TCL-outdoor-unit.jpg', alt: 'Klima TCL vanjska jedinica' },
-  { src: 'gallery/Tesla-indoor-unit.jpg', alt: 'Klima Tesla unutarnja jedinica' },
+  { src: 'gallery/Midea-indoor-unit.jpg', alt: 'Klima Midea unutarnja jedinica' },
   { src: 'gallery/Tesla-outdoor-unit.jpg', alt: 'Klima Tesla vanjska jedinica' },
 ];
 
 export default function Gallery() {
-  return (
+  return (  
     <section id="galerija" className="section-anchor bg-white py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <ScrollReveal variant="fade-up" duration={700}>
