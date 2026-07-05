@@ -1,4 +1,4 @@
-import { Play, Image as ImageIcon } from 'lucide-react';
+import { Image as ImageIcon } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 
 const GALLERY_IMAGES = [
@@ -59,26 +59,19 @@ export default function Gallery() {
         <ScrollReveal variant="zoom-in" duration={800} delay={100}>
           <div className="max-w-sm mx-auto">
             <div
-              className="relative rounded-3xl overflow-hidden border-4 border-brand-navy shadow-2xl bg-gradient-brand"
+              className="relative rounded-3xl overflow-hidden border-4 border-brand-navy shadow-2xl bg-black"
               style={{ aspectRatio: '9/16' }}
             >
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-brand-navy rounded-b-2xl z-20" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-4">
-                  <Play size={28} className="text-white ml-1" />
-                </div>
-                <p className="text-white font-bold text-sm mb-2 leading-tight">
-                  Pogledajte naš rad na terenu
-                </p>
-                <p className="text-white/60 text-xs leading-relaxed">
-                  Video prikaz montaže klima uređaja
-                </p>
-                <div className="mt-4 flex gap-1 justify-center">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className={`rounded-full bg-white ${i === 0 ? 'w-4 h-1.5' : 'w-1.5 h-1.5'} opacity-${i === 0 ? '100' : '40'}`} />
-                  ))}
-                </div>
-              </div>
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/montaza-klima-zenica-pozadina.png"
+              >
+                <source src="/montaza-klima-zenica-video.mp4" type="video/mp4" />
+              </video>
             </div>
             <p className="text-center text-gray-400 text-xs mt-3 font-medium">
               Video prikaz — snimljeno na terenu
