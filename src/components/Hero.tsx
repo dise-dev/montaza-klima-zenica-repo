@@ -8,8 +8,18 @@ export default function Hero({ onNavigateContact }: HeroProps) {
   return (
     <section
       id="home"
-      className="section-anchor relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero"
+      className="section-anchor relative min-h-screen flex items-center justify-center overflow-hidden"
     >
+      {/* Background photo */}
+      <img
+        src="/montaza-klima-zenica-pozadina.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      {/* Brand-color overlay — keeps text readable while the photo bleeds through */}
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/92 via-brand-navy/78 to-brand-teal/60" />
+
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-brand-teal-light/10 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-brand-navy-mid/40 blur-3xl" />
