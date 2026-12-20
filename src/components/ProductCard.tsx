@@ -1,11 +1,14 @@
-import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Product } from '../data/products';
-import { productImageSrc } from '../data/products';
+import { productDisplayName, productImageSrc } from '../data/products';
 
 type ProductCardProps = {
   product: Product;
   onReserve: (brand: string, model: string, price: number) => void;
+  detailsOpen: boolean;
+  onDetailsOpenChange: () => void;
+  /** Kad su svi detalji zatvoreni — kartice u redu imaju istu visinu (grid stretch). */
+  equalRowHeight: boolean;
 };
 
 const energyColor: Record<string, string> = {
@@ -14,19 +17,19 @@ const energyColor: Record<string, string> = {
   'A+': 'bg-lime-500',
 };
 
-export default function ProductCard({ product, onReserve }: ProductCardProps) {
-  const [detailsOpen, setDetailsOpen] = useState(false);
-
-  const specLine = [
-    `Grijanje do ${product.heatingMinC}°C`,
-    `${product.kw} kW (do ${product.areaSqm} m²)`,
-    product.wifi ? 'WiFi' : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+export default function ProductCard({
+  product,
+  onReserve,
+  detailsOpen,
+  onDetailsOpenChange,
+  equalRowHeight,
+}: ProductCardProps) {
+  const displayName = productDisplayName(product);
 
   return (
-    <div className="relative flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 group">
+    <div
+      className={`relative flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 group ${equalRowHeight ? 'h-full' : ''}`}
+    >
       <div className="h-1 w-full bg-gradient-card-bar" />
 
       {product.badge && (
@@ -38,7 +41,7 @@ export default function ProductCard({ product, onReserve }: ProductCardProps) {
       <div className="relative aspect-[4/3] bg-gray-50">
         <img
           src={productImageSrc(product.image)}
-          alt={`${product.brand} ${product.model}`}
+          alt={`${product.brand} ${displayName}`}
           className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
         />
@@ -54,48 +57,60 @@ export default function ProductCard({ product, onReserve }: ProductCardProps) {
           </span>
         </div>
 
-        <h3 className="text-gray-900 font-bold text-base mb-1 leading-tight">{product.model}</h3>
-        <p className="text-[11px] text-gray-500 mb-4">{specLine}</p>
-
-        <div className="border-t border-gray-100 pt-3 mb-3">
-          <p className="text-[10px] text-gray-400 uppercase tracking-wide">Cijena sa ugradnjom</p>
-          <p className="text-2xl font-extrabold text-brand-navy">
-            {product.price} <span className="text-base font-semibold">KM</span>
-          </p>
-        </div>
-
-        <p className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 rounded-lg px-2.5 py-1.5 mb-3 text-center">
-          Bez dodatnih troškova – u cijenu je uključena i ugradnja!
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setDetailsOpen((open) => !open)}
-          aria-expanded={detailsOpen}
-          className="w-full flex items-center justify-center gap-1.5 border border-brand-navy/15 text-brand-navy font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 hover:bg-gray-50 mb-2"
+        <h3 className="text-gray-900 font-bold text-base mb-2 leading-tight min-h-[2.5rem]">{displayName}</h3>
+        <ul
+          className={`text-xs font-bold text-gray-800 mb-4 space-y-1 list-disc pl-4 leading-snug ${equalRowHeight ? 'flex-1' : ''}`}
         >
-          {detailsOpen ? 'Sakrij detalje' : 'Prikaži detalje'}
-          <ChevronDown
-            size={16}
-            className={`transition-transform duration-200 ${detailsOpen ? 'rotate-180' : ''}`}
-          />
-        </button>
+          <li>
+            Grijanje do {product.heatingMinC}°C (ljeti hladi do +{product.coolingMaxC}°C, zimi grije do {product.heatingMinC}°C)
+          </li>
+          <li>Zagrijava prostor do {product.areaSqm} m²</li>
+          <li>
+            {product.outdoorHeater ? 'Posjeduje vanjski grijač' : 'Ne posjeduje vanjski grijač'}
+          </li>
+        </ul>
 
-        {detailsOpen && (
-          <div className="mb-3 text-xs text-gray-600 leading-relaxed space-y-3 max-h-56 overflow-y-auto pr-1">
-            {product.details.split('\n\n').map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+        <div className="mt-auto flex flex-col">
+          <div className="border-t border-gray-100 pt-3 mb-3">
+            <p className="text-[10px] text-gray-400 uppercase tracking-wide">Cijena sa ugradnjom</p>
+            <p className="text-2xl font-extrabold text-brand-navy">
+              {product.price} <span className="text-base font-semibold">KM</span>
+            </p>
           </div>
-        )}
 
-        <button
-          type="button"
-          onClick={() => onReserve(product.brand, product.model, product.price)}
-          className="w-full mt-auto bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg group-hover:scale-[1.02]"
-        >
-          Naruči uz montažu
-        </button>
+          <p className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 rounded-lg px-2.5 py-1.5 mb-3 text-center">
+            Bez dodatnih troškova – u cijenu je uključena i ugradnja!
+          </p>
+
+          <button
+            type="button"
+            onClick={onDetailsOpenChange}
+            aria-expanded={detailsOpen}
+            className="w-full flex items-center justify-center gap-1.5 border border-brand-navy/15 text-brand-navy font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 hover:bg-gray-50 mb-2"
+          >
+            {detailsOpen ? 'Sakrij detalje' : 'Prikaži detalje'}
+            <ChevronDown
+              size={16}
+              className={`transition-transform duration-200 ${detailsOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+
+          {detailsOpen && (
+            <div className="mb-3 text-xs text-gray-600 leading-relaxed space-y-3 max-h-56 overflow-y-auto pr-1">
+              {product.details.split('\n\n').map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onReserve(product.brand, displayName, product.price)}
+            className="w-full bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg group-hover:scale-[1.02]"
+          >
+            Naruči uz montažu
+          </button>
+        </div>
       </div>
     </div>
   );

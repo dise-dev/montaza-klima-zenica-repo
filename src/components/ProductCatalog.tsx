@@ -29,10 +29,17 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
     ? BRAND_OPTIONS.find((option) => option.brand === selectedBrand)
     : null;
 
+  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
+  const equalRowHeight = expandedProductId === null;
+
   useEffect(() => {
     if (selectedBrand && resultsRef.current) {
       resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }, [selectedBrand]);
+
+  useEffect(() => {
+    setExpandedProductId(null);
   }, [selectedBrand]);
 
   const handleSelectBrand = (brand: CatalogBrand) => {
@@ -146,10 +153,26 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
                 <p className="text-sm mt-1">Kontaktirajte nas za više informacija.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-start">
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 ${equalRowHeight ? 'items-stretch' : 'items-start'}`}
+              >
                 {filtered.map((product, idx) => (
-                  <ScrollReveal key={product.id} variant="fade-up" duration={600} delay={idx * 50}>
-                    <ProductCard product={product} onReserve={onReserve} />
+                  <ScrollReveal
+                    key={product.id}
+                    variant="fade-up"
+                    duration={600}
+                    delay={idx * 50}
+                    className={equalRowHeight ? 'h-full' : undefined}
+                  >
+                    <ProductCard
+                      product={product}
+                      onReserve={onReserve}
+                      detailsOpen={expandedProductId === product.id}
+                      onDetailsOpenChange={() =>
+                        setExpandedProductId((id) => (id === product.id ? null : product.id))
+                      }
+                      equalRowHeight={equalRowHeight}
+                    />
                   </ScrollReveal>
                 ))}
               </div>

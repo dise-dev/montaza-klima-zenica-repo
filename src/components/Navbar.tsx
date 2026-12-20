@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 
 const links = [
@@ -36,20 +35,12 @@ export default function Navbar({ onNavigateContact }: NavbarProps) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? 'h-[60px] md:h-[68px]' : 'h-[72px] md:h-[84px]'
-          }`}
-        >
+        <div className="flex items-center justify-between h-[60px] md:h-[68px]">
           <a
             href="#home"
             className="flex items-center h-full overflow-hidden animate-logo-enter"
           >
-            <Logo
-              className={`transition-all duration-300 ${
-                scrolled ? 'h-[84px] md:h-24' : 'h-24 md:h-30'
-              }`}
-            />
+            <Logo className="h-[84px] md:h-24" />
           </a>
 
           <div className="hidden xl:flex items-center gap-5">
@@ -71,38 +62,65 @@ export default function Navbar({ onNavigateContact }: NavbarProps) {
           </div>
 
           <button
+            type="button"
             className="xl:hidden text-brand-navy hover:text-brand-teal-light hover:bg-brand-navy/5 p-2 rounded-lg transition-colors"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Zatvori izbornik' : 'Otvori izbornik'}
+            aria-expanded={open}
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            <span className="relative block w-6 h-6" aria-hidden="true">
+              <span
+                className={`absolute left-0.5 right-0.5 top-1/2 h-0.5 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  open ? '-translate-y-1/2 rotate-45' : '-translate-y-[7px] rotate-0'
+                }`}
+              />
+              <span
+                className={`absolute left-0.5 right-0.5 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-current transition-all duration-200 ease-in-out ${
+                  open ? 'opacity-0 scale-x-0' : 'opacity-100 scale-x-100'
+                }`}
+              />
+              <span
+                className={`absolute left-0.5 right-0.5 top-1/2 h-0.5 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  open ? '-translate-y-1/2 -rotate-45' : 'translate-y-[5px] rotate-0'
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="xl:hidden bg-white/98 backdrop-blur-md border-t border-brand-navy/10 shadow-xl shadow-brand-navy/10 px-4 pb-4 pt-2 max-h-[70vh] overflow-y-auto">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block text-brand-navy/85 hover:text-brand-teal-light py-3 text-sm font-medium border-b border-brand-navy/10 last:border-0 transition-colors"
+      <div
+        className={`xl:hidden grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-in-out ${
+          open
+            ? 'grid-rows-[1fr] opacity-100 visible'
+            : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="overflow-hidden">
+          <div className="bg-white/98 backdrop-blur-md border-t border-brand-navy/10 shadow-xl shadow-brand-navy/10 px-4 pb-4 pt-2 max-h-[70vh] overflow-y-auto">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block text-brand-navy/85 hover:text-brand-teal-light py-3 text-sm font-medium border-b border-brand-navy/10 last:border-0 transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+            <button
+              onClick={() => {
+                onNavigateContact();
+                setOpen(false);
+              }}
+              className="w-full mt-3 bg-brand-teal-light hover:bg-brand-teal text-white font-semibold py-3 rounded-lg text-sm transition-all shadow-md shadow-brand-teal-light/25"
             >
-              {l.label}
-            </a>
-          ))}
-          <button
-            onClick={() => {
-              onNavigateContact();
-              setOpen(false);
-            }}
-            className="w-full mt-3 bg-brand-teal-light hover:bg-brand-teal text-white font-semibold py-3 rounded-lg text-sm transition-all shadow-md shadow-brand-teal-light/25"
-          >
-            Rezervišite Termin
-          </button>
+              Rezervišite Termin
+            </button>
+          </div>
         </div>
-      )}
+      </div>
 
       <div
         className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-card-bar transition-opacity duration-300 ${
