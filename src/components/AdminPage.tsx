@@ -3,7 +3,7 @@ import {
   ArrowLeft, Package, Phone, MapPin, Home, RefreshCw, Check,
   Clock, AlertCircle, LogOut, Star, Award, MessageSquare,
 } from 'lucide-react';
-import { supabase, ADMIN_EMAIL } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import type { Order, Review } from '../lib/supabase';
 
 // ─── helpers ────────────────────────────────────────────────────────────────

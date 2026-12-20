@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { supabase, ADMIN_EMAIL } from './lib/supabase';
@@ -11,10 +11,11 @@ import Gallery from './components/Gallery';
 import Reviews from './components/Reviews';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
-import ContactPage from './components/ContactPage';
-import AdminLogin from './components/AdminLogin';
-import AdminPage from './components/AdminPage';
 import ScrollReveal from './components/ScrollReveal';
+
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const AdminLogin = lazy(() => import('./components/AdminLogin'));
+const AdminPage = lazy(() => import('./components/AdminPage'));
 
 function LandingPage() {
   const [showContact, setShowContact] = useState(false);
@@ -78,17 +79,19 @@ function LandingPage() {
       <Footer />
 
       {showContact && (
-        <ContactPage
-          preselectedBrand={preselectedBrand}
-          preselectedModel={preselectedModel}
-          preselectedPrice={preselectedPrice}
-          onClose={() => {
-            setShowContact(false);
-            setPreselectedBrand(undefined);
-            setPreselectedModel(undefined);
-            setPreselectedPrice(undefined);
-          }}
-        />
+        <Suspense fallback={null}>
+          <ContactPage
+            preselectedBrand={preselectedBrand}
+            preselectedModel={preselectedModel}
+            preselectedPrice={preselectedPrice}
+            onClose={() => {
+              setShowContact(false);
+              setPreselectedBrand(undefined);
+              setPreselectedModel(undefined);
+              setPreselectedPrice(undefined);
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );
@@ -115,19 +118,21 @@ function AdminRoute() {
     return () => subscription.unsubscribe();
   }, []);
 
+  const loader = (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+
   if (checking) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return loader;
   }
 
-  if (!isAdmin) {
-    return <AdminLogin />;
-  }
-
-  return <AdminPage />;
+  return (
+    <Suspense fallback={loader}>
+      {isAdmin ? <AdminPage /> : <AdminLogin />}
+    </Suspense>
+  );
 }
 
 export default function App() {

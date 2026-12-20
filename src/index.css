@@ -5,24 +5,124 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.25rem;
   }
 
   @media (min-width: 768px) {
     html {
-      scroll-padding-top: 5.5rem;
+      scroll-padding-top: 4.75rem;
     }
   }
 }
 
 @layer utilities {
   .section-anchor {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4.25rem;
   }
 
   @media (min-width: 768px) {
     .section-anchor {
-      scroll-margin-top: 5.5rem;
+      scroll-margin-top: 4.75rem;
     }
+  }
+
+  /* Feather-masks the white outer corners of og-image.jpg so the teal-navy orb
+     blends seamlessly into the dark Hero canvas on both mobile and desktop */
+  .hero-orb-mask {
+    -webkit-mask-image: radial-gradient(
+      circle closest-side at 49% 50%,
+      #000 0%,
+      #000 66%,
+      rgba(0, 0, 0, 0.55) 78%,
+      transparent 89%
+    );
+    mask-image: radial-gradient(
+      circle closest-side at 49% 50%,
+      #000 0%,
+      #000 66%,
+      rgba(0, 0, 0, 0.55) 78%,
+      transparent 89%
+    );
+  }
+
+  .animate-hero-orb {
+    animation: heroOrbIntro 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hero-aura {
+    animation: heroAuraPulse 7s ease-in-out infinite;
+  }
+
+  .animate-logo-enter {
+    animation: logoNavEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hero-item {
+    animation: heroContentEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes heroOrbIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  38% {
+    opacity: 0.92;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroAuraPulse {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes logoNavEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroContentEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-orb {
+    animation: none;
+    opacity: 0.48;
+    transform: none;
+  }
+
+  .animate-hero-aura,
+  .animate-logo-enter,
+  .animate-hero-item {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

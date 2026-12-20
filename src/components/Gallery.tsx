@@ -39,6 +39,8 @@ export default function Gallery() {
                 <img
                   src={img.src}
                   alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = 'none';
@@ -67,8 +69,8 @@ export default function Gallery() {
                 className="absolute inset-0 w-full h-full object-cover"
                 controls
                 playsInline
-                preload="metadata"
-                poster="/montaza-klima-zenica-pozadina.png"
+                preload="none"
+                poster="/og-image.jpg"
               >
                 <source src="/montaza-klima-zenica-video.mp4" type="video/mp4" />
               </video>

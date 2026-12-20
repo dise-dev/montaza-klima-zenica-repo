@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="Tesla">
+  <g transform="translate(18.182 12.909) scale(0.318182)">
+    <g fill="none">
+      <path d="M22 26 H76 C96 26 106 36 106 56 V94" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M148 26 H226" stroke="#000000" stroke-width="20" stroke-linecap="round" />
+        <path d="M148 60 H202" stroke="#000000" stroke-width="20" stroke-linecap="round" />
+        <path d="M148 94 H226" stroke="#000000" stroke-width="20" stroke-linecap="round" />
+        <path d="M352 26 H292 C276 26 268 34 268 46 V54" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M268 94 H328 C344 94 352 86 352 74 V66" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M398 26 V64 C398 84 408 94 428 94 H478" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M518 94 L558 32 C563 24 573 24 578 32 L618 94" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

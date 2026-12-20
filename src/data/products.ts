@@ -17,10 +17,45 @@ export type Product = {
   details: string;
 };
 
-export const BRANDS = ['SVI BRENDOVI', 'GREE', 'HISENSE', 'AZURI', 'TCL', 'TESLA'] as const;
+export const CATALOG_BRANDS = [
+  'GREE',
+  'VIVAX',
+  'TCL',
+  'TESLA',
+  'MITSUBISHI',
+  'SAMSUNG',
+  'MIDEA',
+  'AZURI',
+] as const;
 
-/** Brands shown on mobile before a selection is made (no “all brands” shortcut). */
-export const MOBILE_BRANDS = ['GREE', 'HISENSE', 'AZURI', 'TCL', 'TESLA'] as const;
+export type CatalogBrand = (typeof CATALOG_BRANDS)[number];
+
+export type BrandOption = {
+  brand: CatalogBrand;
+  label: string;
+  logo: string;
+};
+
+export const BRAND_OPTIONS: readonly BrandOption[] = [
+  { brand: 'GREE', label: 'Gree', logo: 'gree.svg' },
+  { brand: 'VIVAX', label: 'Vivax', logo: 'vivax.svg' },
+  { brand: 'TCL', label: 'TCL', logo: 'tcl.svg' },
+  { brand: 'TESLA', label: 'Tesla', logo: 'tesla.svg' },
+  { brand: 'MITSUBISHI', label: 'Mitsubishi', logo: 'mitsubishi.svg' },
+  { brand: 'SAMSUNG', label: 'Samsung', logo: 'samsung.svg' },
+  { brand: 'MIDEA', label: 'Midea', logo: 'midea.svg' },
+  { brand: 'AZURI', label: 'Azuri', logo: 'azuri.svg' },
+] as const;
+
+export const BRANDS = ['SVI BRENDOVI', 'GREE', 'HISENSE', 'AZURI', 'TCL', 'TESLA'] as const;
+export const MOBILE_BRANDS = CATALOG_BRANDS;
+export type MobileBrand = CatalogBrand;
+export type MobileBrandOption = BrandOption;
+export const MOBILE_BRAND_OPTIONS = BRAND_OPTIONS;
+
+export function brandLogoSrc(filename: string): string {
+  return `/brands/${filename}`;
+}
 
 export function productImageSrc(filename: string): string {
   return `/products/${filename}`;
