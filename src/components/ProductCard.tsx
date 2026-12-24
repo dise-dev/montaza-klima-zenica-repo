@@ -66,7 +66,8 @@ export default function ProductCard({
           </li>
           <li>Zagrijava prostor do {product.areaSqm} m²</li>
           <li>
-            {product.outdoorHeater ? 'Posjeduje vanjski grijač' : 'Ne posjeduje vanjski grijač'}
+            {product.outdoorHeaterLabel ??
+              (product.outdoorHeater ? 'Posjeduje vanjski grijač' : 'Ne posjeduje vanjski grijač')}
           </li>
         </ul>
 

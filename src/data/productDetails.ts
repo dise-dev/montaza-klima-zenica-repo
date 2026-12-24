@@ -159,4 +159,60 @@ Uređajem se može upravljati daljinskim upravljačem, putem Wi-Fi veze ili ruč
 Skriveni LED displej, tihi mod rada, funkcija samočišćenja, sleep funkcija, turbo mod i odvlaživanje pružaju visok nivo udobnosti u svakodnevnoj upotrebi. Vanjska jedinica ima ugrađen grijač koji omogućava brzo odmrzavanje leda, a uređaj posjeduje i Cold Plasma ionizator zraka za poboljšanje kvaliteta zraka u prostoriji.
 
 Pouzdane performanse i snaga čine ovaj model odličnim izborom za srednje do veće stambene prostore.`,
+
+  21: `Grijanje do –20°C, hlađenje do +50°C, energetska klasa A+++ (hlađenje) / A++ (grijanje). Inverterski način rada pruža visoku energetsku efikasnost, uštedu struje i stabilan rad tokom cijele godine.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i mobilne aplikacije. Opremljena je I-Feel senzorom u daljinskom upravljaču za precizno održavanje zadane temperature te memorijom pozicije usmjerivača zraka.
+
+Skriveni LED displej, tihi rad, funkcija samočišćenja, turbo mod, sleep mod, odvlaživanje, ECO režim rada i zaštita od hladnog puhanja pružaju visok nivo svakodnevne udobnosti.
+
+Uz 3 godine garancije, ovaj model je odličan izbor za manje i srednje stambene prostore do 35 m².`,
+
+  22: `Grijanje do –20°C, hlađenje do +50°C, energetska klasa A+++ (hlađenje) / A++ (grijanje). Inverterski sistem pruža visoku energetsku efikasnost i pouzdan rad čak i u hladnijim zimskim uslovima.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i pametne aplikacije. Opremljena je I-Feel funkcijom za precizno praćenje temperature u prostoru i memorijom položaja usmjerivača zraka.
+
+Skriveni LED displej, tihi način rada, funkcija samočišćenja, turbo mod, sleep mod, odvlaživanje i bio-filter za čistiji zrak pružaju visok nivo udobnosti. Vanjska jedinica je opremljena sa 2 grijača, što omogućava siguran rad i pouzdano odmrzavanje pri niskim temperaturama.
+
+Uz 3 godine garancije, ovaj model je odličan izbor za manje i srednje stambene prostore do 35 m².`,
+
+  23: `Grijanje do –25°C, hlađenje do +50°C, energetska klasa A++ (hlađenje) / A+ (grijanje). Inverterska tehnologija pruža visoku energetsku efikasnost i stabilan rad i na ekstremno niskim zimskim temperaturama.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i pametne aplikacije. Posjeduje I-Feel senzor u daljinskom upravljaču, 3D protok zraka i memoriju pozicije usmjerivača zraka za maksimalan komfor.
+
+Elegantan dizajn sa skrivenim LED displejom, tihi rad, funkcija samočišćenja, bio-filter i ionizator zraka, turbo mod, sleep mod i odvlaživanje brinu o ugodnoj klimi. Vanjska jedinica posjeduje grijače kompresora i kondenzatora koji osiguravaju pouzdan rad i brzo odmrzavanje zimi.
+
+Uz 3 godine garancije, ovaj model je odličan izbor za srednje stambene prostore do 40 m².`,
+
+  24: `Grijanje do –25°C, hlađenje do +50°C, energetska klasa A+++ (hlađenje) / A+ (grijanje). Snažan inverterski pogon pruža energetsku efikasnost i pouzdan rad čak i pri izrazito niskim vanjskim temperaturama.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i mobilne aplikacije. Opremljena je I-Feel senzorom za precizno održavanje temperature u prostoru i memorijom položaja usmjerivača zraka.
+
+Skriveni LED displej, tihi rad, funkcija samočišćenja, turbo mod, sleep mod, odvlaživanje i ECO režim rada pružaju visok nivo udobnosti. Vanjska jedinica je opremljena grijačima kompresora i kondenzatora za pouzdan rad i brzo odmrzavanje tokom zimskih mjeseci.
+
+Uz 3 godine garancije i snažan kapacitet, ovaj model je odličan izbor za veće stambene prostore do 60 m².`,
+
+  25: `Grijanje do –25°C, hlađenje do +50°C, energetska klasa A++ (hlađenje) / A+ (grijanje). Snažan inverterski sistem osigurava visoku energetsku efikasnost i stabilno grijanje i pri ekstremnim zimskim minusima.
+
+Upravljanje se vrši daljinskim upravljačem ili putem Wi-Fi veze i pametne aplikacije. Opremljena je I-Feel senzorom, 3D strujanjem zraka i memorijom pozicije usmjerivača zraka za ravnomjernu raspodjelu temperature.
+
+Moderan dizajn sa skrivenim LED displejom, tihi rad, funkcija samočišćenja, bio-filter i ionizator zraka, turbo mod, sleep mod i odvlaživanje pružaju vrhunski komfor. Vanjska jedinica ima ugrađene grijače kompresora i kondenzatora za siguran rad i efikasno odmrzavanje zimi.
+
+Uz 3 godine garancije, ovaj model je odličan izbor za veće stambene prostore do 60 m².`,
+
+  26: `Grijanje do –25°C, hlađenje do +50°C, energetska klasa A+++. Napredna inverterska tehnologija pruža vrhunsku energetsku efikasnost, nisku potrošnju električne energije i pouzdan rad u ekstremnim zimskim uslovima.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i Midea pametne aplikacije. Opremljena je Follow Me (I-Feel) senzorom za precizno održavanje temperature u prostoru i memorijom pozicije usmjerivača zraka.
+
+Skriveni LED displej, tihi rad, funkcija samočišćenja, filtriranje zraka visoke gustoće, turbo mod, sleep mod i odvlaživanje pružaju vrhunsku svakodnevnu udobnost. Vanjska jedinica ima ugrađena 2 grijača (grijač kompresora i kondenzatora) za siguran rad i brzo odmrzavanje pri niskim temperaturama.
+
+Uz 2 godine garancije, ovaj model je odličan izbor za srednje do veće stambene prostore do 45 m².`,
+
+  27: `Grijanje do –25°C, hlađenje do +50°C, energetska klasa A+++. Snažan inverterski pogon donosi maksimalnu energetsku efikasnost, uštedu energije i stabilan rad čak i na temperaturama do –25°C.
+
+Upravljanje je moguće daljinskim upravljačem ili putem Wi-Fi veze i Midea aplikacije. Opremljena je Follow Me (I-Feel) senzorom za preciznu regulaciju temperature te memorijom položaja usmjerivača zraka.
+
+Skriveni LED displej, tihi rad, funkcija samočišćenja, filtriranje zraka visoke gustoće, turbo mod, sleep mod i odvlaživanje pružaju visok nivo komfora. Vanjska jedinica opremljena je sa 2 grijača (grijač kompresora i kondenzatora) koji garantuju pouzdan rad i efikasno odmrzavanje tokom zime.
+
+Uz 2 godine garancije i snažan kapacitet, ovaj model je odličan izbor za veće stambene prostore do 60 m².`,
 };

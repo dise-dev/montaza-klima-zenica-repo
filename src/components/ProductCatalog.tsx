@@ -29,7 +29,7 @@ export default function ProductCatalog({ onReserve }: ProductCatalogProps) {
     ? BRAND_OPTIONS.find((option) => option.brand === selectedBrand)
     : null;
 
-  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
+  const [expandedProductId, setExpandedProductId] = useState<number | null>(null);
   const equalRowHeight = expandedProductId === null;
 
   useEffect(() => {
